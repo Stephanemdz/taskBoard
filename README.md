@@ -424,3 +424,32 @@ docker compose down          # arrêter et supprimer le conteneur
 
 ### Limite : stockage en mémoire
 Les tâches sont conservées dans la mémoire vive (RAM) du processus de l'application. Elles sont perdues à chaque arrêt ou redémarrage du conteneur (`docker restart`, `docker compose down`). Aucun volume n'est configuré, car l'application n'écrit pas ses données dans un fichier : un volume ne changerait rien. Pour une persistance, il faudrait enregistrer les tâches dans un fichier ou une base de données (par exemple SQLite) placé sur un volume.
+
+## Déploiement (Release)
+
+### Construction de l'image
+Construire l'image Docker taguée pour la version cible :
+```bash
+docker build -t taskboard:1.0.1 .
+```
+
+### Lancement
+Démarrer l'application en arrière-plan à l'aide du fichier de configuration dédié :
+```bash
+docker compose -f compose.release.yaml up -d
+```
+
+### Vérification
+Contrôler l'état du conteneur, consulter les logs et tester la disponibilité de l'API :
+```bash
+docker compose -f compose.release.yaml ps
+docker compose -f compose.release.yaml logs -f api
+curl -i http://127.0.0
+```
+*(Adaptez l'endpoint `/health` selon les routes définies dans votre API).*
+
+### Arrêt
+Arrêter et supprimer les conteneurs lancés via la configuration release :
+```bash
+docker compose -f compose.release.yaml down
+```
