@@ -167,5 +167,3 @@ def test_task_lifecycle(client):
 
     res_get = client.get(f"/tasks/{task_id}")
     assert res_get.status_code == 404
-def test_demo_report():
-    assert False
